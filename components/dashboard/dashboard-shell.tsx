@@ -123,6 +123,7 @@ function estimateTransferDurationMs(
 }
 
 export function DashboardShell() {
+  const successSfxRef = useRef<HTMLAudioElement | null>(null);
   const sandboxStarterCode = `       IDENTIFICATION DIVISION.
        PROGRAM-ID. SANDBOX-RUN.
 
@@ -186,9 +187,16 @@ export function DashboardShell() {
   }, [status]);
 
   useEffect(() => {
+    const successSfx = new Audio("/audio/lesson-success-impact.wav");
+    successSfx.preload = "auto";
+    successSfx.volume = 0.5;
+    successSfxRef.current = successSfx;
+
     return () => {
       transferTimersRef.current.forEach((timer) => clearTimeout(timer));
       transferTimersRef.current.clear();
+      successSfxRef.current?.pause();
+      successSfxRef.current = null;
     };
   }, []);
 
@@ -221,6 +229,13 @@ export function DashboardShell() {
       if (evaluation.passed) {
         setCompletedLessonIds((current) => (current.includes(selectedLessonId) ? current : [...current, selectedLessonId]));
         setFailedAttemptsByLesson((current) => ({ ...current, [selectedLessonId]: 0 }));
+        const successSfx = successSfxRef.current;
+        if (successSfx) {
+          successSfx.currentTime = 0;
+          void successSfx.play().catch(() => {
+            // ignore playback errors if browser blocks audio
+          });
+        }
       } else {
         setFailedAttemptsByLesson((current) => ({
           ...current,
