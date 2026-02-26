@@ -17,15 +17,3 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
-
-## Current Delivery
-- Full folder/file structure scaffolded for frontend, backend, wasm, content, and reusable components.
-- Step 1 implemented:
-  - Landing page with animated 3D global currency globe
-  - Retro terminal onboarding CTA with typing animation
-  - Dashboard layout shell with sidebar, visualization center, and COBOL output panel
-
-## Next Steps
-- Wire Monaco COBOL editor and runtime execution harness.
-- Integrate Socket.io real-time transaction synchronization.
-- Implement lesson engines and persisted progress.
