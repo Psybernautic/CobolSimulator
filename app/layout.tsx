@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk, VT323 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className="dark">
       <body className={`${space.variable} ${plex.variable} ${vt323.variable} bg-background font-sans text-foreground antialiased`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
